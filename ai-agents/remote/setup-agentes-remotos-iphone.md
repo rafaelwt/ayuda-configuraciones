@@ -593,6 +593,36 @@ volver a entrar sin configurar nada, no que el trabajo en vuelo se preserve.
 
 ---
 
+## Mantenimiento y actualizaciones
+
+### Actualizar `moshi-hook`
+
+```bash
+moshi-hook update && systemctl --user restart moshi-hook.service
+```
+
+Después de una actualización grande, revisá `moshi-hook status` (o `moshi-hook doctor`). Si algún hook quedó `stale`, reinstalalos:
+
+```bash
+moshi-hook install --target claude,codex,opencode,pi
+systemctl --user restart moshi-hook.service
+```
+
+> **Si `moshi-hook status` o `~/.local/state/moshi/hook.log` tiran `403 Forbidden` (`host secret is stale until re-pair`):** ✅ **verificado** — primero actualizá `moshi-hook` (un cliente viejo devuelve `403` incluso en `/hosts/register`), y después volvé a emparejar con el token de la app (**Ajustes → Integrations**):
+> ```bash
+> moshi-hook update
+> moshi-hook pair --token <TU_TOKEN>
+> systemctl --user restart moshi-hook.service
+> ```
+
+### Actualizar `herdr` (TUI)
+
+```bash
+herdr update
+```
+
+---
+
 ## Problemas conocidos
 
 ### `pi` no dispara notificaciones (abierto)
